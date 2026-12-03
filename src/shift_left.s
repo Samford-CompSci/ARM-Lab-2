@@ -3,7 +3,18 @@
 .global shift_left
 .type shift_left, %function
 shift_left:
-    // TODO: replace this branch with your implementation.
-    b not_implemented
+    cmp x1, x2
+    b.hs done
+
+copy_forward:
+    ldr x3, [x0, x1, lsl #3]
+    sub x4, x1, #1
+    str x3, [x0, x4, lsl #3]
+    add x1, x1, #1
+    cmp x1, x2
+    b.lo copy_forward
+
+done:
+    ret
 .size shift_left, .-shift_left
 .section .note.GNU-stack,"",@progbits
